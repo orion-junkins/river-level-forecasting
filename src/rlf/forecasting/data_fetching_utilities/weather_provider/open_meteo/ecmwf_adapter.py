@@ -4,7 +4,6 @@ from rlf.forecasting.data_fetching_utilities.weather_provider.api.base_api_adapt
 from rlf.forecasting.data_fetching_utilities.weather_provider.open_meteo.parameters import get_hourly_parameters
 import openmeteo_requests
 from retry_requests import retry
-import requests_cache
 from openmeteo_sdk import WeatherApiResponse
 
 
@@ -39,9 +38,8 @@ class OpenMeteoECMWFAdapter(BaseAPIAdapter):
         Returns:
             response: The WeatherApiResponse object from open meteo, containing Hourly Variables, Longitude, Latitude, etc.
         """
-        # Setup the Open-Meteo API client with cache and retry on error
-        cache_session = requests_cache.CachedSession('.cache', expire_after=-1)
-        retry_session = retry(cache_session, retries=5, backoff_factor=0.2)
+        # Setup the Open-Meteo API client and retry on error
+        retry_session = retry(retries=5, backoff_factor=0.2)
         openmeteo = openmeteo_requests.Client(session=retry_session)
 
         hourly_params = columns if columns is not None else self.archive_hourly_parameters
@@ -76,9 +74,8 @@ class OpenMeteoECMWFAdapter(BaseAPIAdapter):
         Returns:
             response: The WeatherApiResponse object from open meteo, containing Hourly Variables, Longitude, Latitude, etc.
         """
-        # Setup the Open-Meteo API client with cache and retry on error
-        cache_session = requests_cache.CachedSession('.cache', expire_after=-1)
-        retry_session = retry(cache_session, retries=5, backoff_factor=0.2)
+        # Setup the Open-Meteo API client and retry on error
+        retry_session = retry(retries=5, backoff_factor=0.2)
         openmeteo = openmeteo_requests.Client(session=retry_session)
 
         hourly_params = columns if columns is not None else self.forecast_hourly_parameters
