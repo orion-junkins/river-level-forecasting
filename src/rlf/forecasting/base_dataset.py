@@ -107,7 +107,7 @@ class BaseDataset(ABC):
 
         logging.log(logging.INFO, f"Datum processed with length: {len(X)}")
 
-        #X[~X.index.duplicated(keep='first')] is a DataFrame that only includes the first occurrence of each row (removing duplicates)
+        # X[~X.index.duplicated(keep='first')] is a DataFrame that only includes the first occurrence of each row (removing duplicates)
         X = TimeSeries.from_dataframe(X[~X.index.duplicated(keep='first')])
 
         if last_date is not None:
